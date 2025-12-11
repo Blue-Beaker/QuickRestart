@@ -1,2 +1,2 @@
 # QuickRestart
-Replace with your mod's readme!
+A mod for celeste to quick restart (kill the player) on a keybind. (default: R)
