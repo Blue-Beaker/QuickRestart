@@ -26,16 +26,17 @@ public class QuickRestartModule : EverestModule {
     }
 
     public override void Load() {
-        // TODO: apply any hooks that should always be active
-        Everest.Events.Player.OnBeforeUpdate += player =>{
-            if(QuickRestartModule.Settings.Retry.Pressed && 
-               !(QuickRestartModule.Settings.DisableOnGolden && false /* TODO: check if player has golden strawberry */)) {
-                player.Die(new Microsoft.Xna.Framework.Vector2(0,0), false, true);
-            }
-        };
+        Everest.Events.Player.OnBeforeUpdate += OnBeforePlayerUpdate;
     }
 
     public override void Unload() {
-        // TODO: unapply any hooks applied in Load()
+        Everest.Events.Player.OnBeforeUpdate -= OnBeforePlayerUpdate;
+    }
+
+    public void OnBeforePlayerUpdate(Player player) {
+        if(QuickRestartModule.Settings.Retry.Pressed && 
+            !(QuickRestartModule.Settings.DisableOnGolden && false /* TODO: check if player has golden strawberry */)) {
+            player.Die(new Microsoft.Xna.Framework.Vector2(0,0), false, true);
+        }
     }
 }
