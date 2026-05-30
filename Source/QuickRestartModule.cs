@@ -34,9 +34,19 @@ public class QuickRestartModule : EverestModule {
     }
 
     public void OnBeforePlayerUpdate(Player player) {
-        if(QuickRestartModule.Settings.Retry.Pressed && 
-            !(QuickRestartModule.Settings.DisableOnGolden && false /* TODO: check if player has golden strawberry */)) {
-            player.Die(new Microsoft.Xna.Framework.Vector2(0,0), false, true);
-        }
+        if(!QuickRestartModule.Settings.Retry.Pressed)
+            return;
+
+        Level level = (Level) player.Scene;
+
+        // 检查是否在过场动画中、游戏冻结/暂停、或重试被禁用
+        if(level.InCutscene || level.FrozenOrPaused || !level.CanRetry || level.PauseLock)
+            return;
+
+        // 如果启用了金草莓保护, 检查玩家是否携带金草莓
+        if(QuickRestartModule.Settings.DisableOnGolden && level.Session.GrabbedGolden)
+            return;
+
+        player.Die(new Microsoft.Xna.Framework.Vector2(0,0), false, true);
     }
 }
